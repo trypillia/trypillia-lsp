@@ -303,7 +303,7 @@ void LSPServer::handleCompletion(const json &message)
         "if",      "else",       "while",   "do",      "for",       "in",     "return",  "break",    "continue",
         "switch",  "case",       "default", "class",   "fn",        "let",    "const",   "abstract", "interface",
         "trait",   "implements", "public",  "private", "protected", "static", "virtual", "override", "load",
-        "destroy", "using",      "true",    "false",   "nil",       "this",   "super",   "print"};
+        "import",  "destroy",    "using",   "true",    "false",     "nil",    "this",    "super",    "print"};
 
     json items = json::array();
 

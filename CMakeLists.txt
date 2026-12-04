@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(FetchContent)
 
 set(TRYPILLIA_BUILD_LSP OFF CACHE BOOL "" FORCE)
+set(TRYPILLIA_ENABLE_FFI OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
   trypillia_language
   GIT_REPOSITORY https://github.com/trypillia/trypillia-language.git

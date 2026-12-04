@@ -43,6 +43,86 @@
       }
     ]
   },
+  "FFI.nullPointer": {
+    "signature": "FFI.nullPointer() -> FFIPointer",
+    "doc": "Creates a null FFIPointer (NULL / 0x0) for passing to C functions expecting a pointer.",
+    "params": []
+  },
+  "FFI.open": {
+    "signature": "FFI.open(path: String) -> Result<FFILibrary>",
+    "doc": "Loads a native shared library (.so, .dylib, or .dll) and returns an FFILibrary handle.",
+    "params": [
+      {
+        "label": "path: String",
+        "doc": "Path or system name of the shared library (e.g. \"libm.so.6\")."
+      }
+    ]
+  },
+  "FFIFunction.call": {
+    "signature": "FFIFunction.call(...values: Any) -> Result<Any>",
+    "doc": "Invokes the bound native C function with the provided arguments.",
+    "params": [
+      {
+        "label": "...values: Any",
+        "doc": "Arguments matching the types passed to FFILibrary.define()."
+      }
+    ]
+  },
+  "FFILibrary.call": {
+    "signature": "FFILibrary.call(name: String, returnType: String, argTypes: List<String>, ...values: Any) -> Result<Any>",
+    "doc": "Looks up and invokes a native C function once without pre-binding via define().",
+    "params": [
+      {
+        "label": "name: String",
+        "doc": "Exported C symbol name."
+      },
+      {
+        "label": "returnType: String",
+        "doc": "Return type: \"void\", \"int32\", \"int64\", \"double\", \"string\", or \"pointer\"."
+      },
+      {
+        "label": "argTypes: List<String>",
+        "doc": "List of argument type names."
+      },
+      {
+        "label": "...values: Any",
+        "doc": "Argument values matching argTypes."
+      }
+    ]
+  },
+  "FFILibrary.close": {
+    "signature": "FFILibrary.close() -> Result<Bool>",
+    "doc": "Closes the native shared library handle and releases its resources.",
+    "params": []
+  },
+  "FFILibrary.define": {
+    "signature": "FFILibrary.define(name: String, returnType: String, argTypes: List<String>) -> Result<FFIFunction>",
+    "doc": "Resolves a native C function symbol and binds it into a reusable FFIFunction.",
+    "params": [
+      {
+        "label": "name: String",
+        "doc": "Exported C symbol name."
+      },
+      {
+        "label": "returnType: String",
+        "doc": "Return type: \"void\", \"int32\", \"int64\", \"double\", \"string\", or \"pointer\"."
+      },
+      {
+        "label": "argTypes: List<String>",
+        "doc": "List of argument type names."
+      }
+    ]
+  },
+  "FFIPointer.address": {
+    "signature": "FFIPointer.address() -> Number",
+    "doc": "Returns the numeric memory address of the pointer (0 for NULL).",
+    "params": []
+  },
+  "FFIPointer.isNull": {
+    "signature": "FFIPointer.isNull() -> Bool",
+    "doc": "Returns true if the pointer is NULL.",
+    "params": []
+  },
   "File.close": {
     "signature": "File.close() -> Void",
     "doc": "Closes the opened file.",

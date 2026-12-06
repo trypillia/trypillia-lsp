@@ -881,6 +881,9 @@ void LSPServer::handleSemanticTokens(const json &message)
             case TokenType::TRAIT:
             case TokenType::IMPLEMENTS:
             case TokenType::LOAD:
+            case TokenType::IMPORT:
+            case TokenType::NAMESPACE:
+            case TokenType::USE:
             case TokenType::DESTROY:
             case TokenType::USING:
             case TokenType::TRUE:

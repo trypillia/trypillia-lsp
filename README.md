@@ -17,6 +17,16 @@
 
 Language Server Protocol implementation for the [Trypillia](https://github.com/trypillia/trypillia-language) programming language. Provides IDE features like autocompletion, hover info, diagnostics, and semantic highlighting for any LSP-compatible editor.
 
+## Features
+
+- **Diagnostics**: Runs the Trypillia lexer and parser on open and edit to report syntax errors with line and column positions.
+- **Autocompletion**: Suggests keywords, in-file declarations (`let`, `const`, `fn`, `class`), common methods, and embedded native module members triggered on `.`.
+- **Signature Help**: Displays parameter hints and documentation triggered on `(` and `,` for both built-in native functions and local `fn` declarations (including preceding `//` comments).
+- **Go to Definition**: Navigates to `let`, `const`, `fn`, `class`, `interface`, and `trait` declarations within the current file.
+- **Hover Info**: Displays Markdown token information for identifiers, literals, keywords, and operators under the cursor.
+- **Semantic Highlighting**: Provides full-document semantic tokens for identifiers, strings, numbers, keywords, and operators.
+- **Embedded Native Docs**: Bundles `resources/native_docs.json` into the binary at build time so the server runs as a standalone stdio executable in any LSP-compatible editor.
+
 ## Building
 
 ```bash

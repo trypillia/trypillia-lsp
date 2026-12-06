@@ -1,4 +1,4 @@
-# trypillia-lsp
+# Trypillia Language Server
 
 [![CI](https://github.com/trypillia/trypillia-lsp/actions/workflows/ci.yml/badge.svg)](https://github.com/trypillia/trypillia-lsp/actions/workflows/ci.yml)
 [![License: CSSM Unlimited License v2.0](https://img.shields.io/badge/License-CSSM%20Unlimited%20License%20v2.0-blue.svg?logo=opensourceinitiative)](LICENSE)
